@@ -1,0 +1,51 @@
+QuizLeaderboard.java
+import java.util.*;
+
+public class QuizLeaderboard {
+    public static void main(String[] args) {
+
+        // Sample data (simulating API responses)
+        Set<String> uniqueEvents = new HashSet<>();
+        Map<String, Integer> scoreMap = new HashMap<>();
+
+        String[][] events = {
+            {"R1","Alice","10"},
+            {"R1","Bob","20"},
+            {"R1","Alice","10"}, // duplicate
+            {"R2","Alice","30"},
+            {"R2","Bob","40"}
+        };
+
+        for (String[] e : events) {
+            String roundId = e[0];
+            String participant = e[1];
+            int score = Integer.parseInt(e[2]);
+
+            String key = roundId + "_" + participant;
+
+            // Deduplication
+            if (!uniqueEvents.contains(key)) {
+                uniqueEvents.add(key);
+                scoreMap.put(participant,
+                        scoreMap.getOrDefault(participant, 0) + score);
+            }
+        }
+
+        // Sort leaderboard
+        List<Map.Entry<String, Integer>> list =
+                new ArrayList<>(scoreMap.entrySet());
+
+        list.sort((a, b) -> b.getValue() - a.getValue());
+
+        int total = 0;
+
+        System.out.println("Leaderboard:");
+        for (Map.Entry<String, Integer> entry : list) {
+            System.out.println(entry.getKey() + " : " + entry.getValue());
+            total += entry.getValue();
+        }
+
+        System.out.println("Total Score: " + total);
+    }
+}
+Added Java solution
